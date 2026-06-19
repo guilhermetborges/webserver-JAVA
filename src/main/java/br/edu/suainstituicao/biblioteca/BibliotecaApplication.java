@@ -8,6 +8,7 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Profile;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -20,6 +21,7 @@ public class BibliotecaApplication {
     }
 
     @Bean
+    @Profile("dev")
     CommandLineRunner loadData(AutorRepository autorRepository, LivroRepository livroRepository) {
         return args -> {
             if (autorRepository.count() > 0 || livroRepository.count() > 0) {
